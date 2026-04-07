@@ -1,0 +1,88 @@
+1. Caesar Cipher (user input)
+#include <stdio.h>
+
+int main() {
+    char text[100];
+    int key;
+
+    printf("Enter text (CAPS): ");
+    scanf("%s", text);
+    printf("Enter key: ");
+    scanf("%d", &key);
+
+    for(int i=0; text[i]; i++)
+        text[i] = (text[i]-'A'+key)%26 + 'A';
+
+    printf("Encrypted: %s", text);
+}
+2. Rail Fence Cipher (2 rails)
+#include <stdio.h>
+
+int main() {
+    char text[100], r1[100]="", r2[100]="";
+    int j=0,k=0;
+
+    printf("Enter text: ");
+    scanf("%s", text);
+
+    for(int i=0; text[i]; i++)
+        (i%2==0)?(r1[j++]=text[i]):(r2[k++]=text[i]);
+
+    r1[j]='\0'; r2[k]='\0';
+
+    printf("Encrypted: %s%s", r1, r2);
+}
+3. Vigenère Cipher
+#include <stdio.h>
+
+int main() {
+    char text[100], key[100];
+
+    printf("Enter text (CAPS): ");
+    scanf("%s", text);
+    printf("Enter key (CAPS): ");
+    scanf("%s", key);
+
+    for(int i=0; text[i]; i++)
+        text[i] = (text[i] + key[i%strlen(key)] - 2*'A')%26 + 'A';
+
+    printf("Encrypted: %s", text);
+}
+
+👉 add this line at top:
+
+#include <string.h>
+4. Monoalphabetic Cipher
+#include <stdio.h>
+
+int main() {
+    char text[100];
+    char key[]="QWERTYUIOPASDFGHJKLZXCVBNM";
+
+    printf("Enter text (CAPS): ");
+    scanf("%s", text);
+
+    for(int i=0; text[i]; i++)
+        text[i] = key[text[i]-'A'];
+
+    printf("Encrypted: %s", text);
+}
+5. Hill Cipher (2x2)
+#include <stdio.h>
+
+int main() {
+    char text[3];
+    int key[2][2]={{3,3},{2,5}}, res[2];
+
+    printf("Enter 2-letter text: ");
+    scanf("%s", text);
+
+    for(int i=0;i<2;i++){
+        res[i]=0;
+        for(int j=0;j<2;j++)
+            res[i]+=key[i][j]*(text[j]-'A');
+        res[i]%=26;
+    }
+
+    printf("Encrypted: %c%c", res[0]+'A', res[1]+'A');
+}
